@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución Demográfica de Calaceite · Padrón INE 2025</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js para gráficos interactivos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Tipografía Inter & Newsreader para un toque editorial -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Newsreader', 'serif'],
+                    },
+                    colors: {
+                        ivory: {
+                            50: '#FDFCFA',
+                            100: '#F7F4EE',
+                            200: '#EDE7DC',
+                            300: '#DFD6C7',
+                        },
+                        slatebrand: {
+                            700: '#334E68',
+                            800: '#243B53',
+                            900: '#102A43',
+                        },
+                        terracotta: {
+                            500: '#D96B43',
+                            600: '#C4552D',
+                            700: '#A3411E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ivory-100 text-slatebrand-900 font-sans antialiased selection:bg-terracotta-500 selection:text-white">
+
+    <!-- Contenedor Principal -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        
+        <!-- Cabecera Editorial -->
+        <header class="border-b border-ivory-300 pb-6 mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory-200 text-slatebrand-800 text-xs font-semibold tracking-wide uppercase mb-3">
+                    <span class="w-2 h-2 rounded-full bg-terracotta-600"></span>
+                    Comarca del Matarraña · Teruel
+                </div>
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slatebrand-900 tracking-tight">
+                    Evolución Demográfica de Calaceite
+                </h1>
+                <p class="text-slatebrand-700 mt-2 text-sm sm:text-base max-w-2xl">
+                    Análisis dinámico de la serie reciente (2015–2025) y perspectiva secular (1920–2025) según los datos oficiales del Padrón Continuo del Instituto Nacional de Estadística (INE).
+                </p>
+            </div>
+            <div class="text-left md:text-right shrink-0">
+                <span class="text-xs font-medium text-slatebrand-700 block">Última actualización oficial</span>
+                <span class="text-sm font-semibold text-slatebrand-900">Padrón INE · 1 de enero de 2025</span>
+            </div>
+        </header>
+
+        <!-- Tarjetas KPI Superiores -->
+        <section aria-label="Indicadores clave de población" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <!-- KPI 1: Población Total 2025 -->
+            <div class="bg-ivory-50 border border-ivory-300 rounded-2xl p-5 shadow-sm transition hover:shadow-md">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slatebrand-700">Población 2025</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                        +1 hab. vs 2024
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-slatebrand-900">961</span>
+                    <span class="text-sm text-slatebrand-700 font-medium">habitantes</span>
+                </div>
+                <p class="mt-2 text-xs text-slatebrand-700">
+                    483 hombres (50,26%) · 478 mujeres (49,74%)
+                </p>
+            </div>
+
+            <!-- KPI 2: Variación 2015-2025 -->
+            <div class="bg-ivory-50 border border-ivory-300 rounded-2xl p-5 shadow-sm transition hover:shadow-md">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slatebrand-700">Variación 2015–2025</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-900">
+                        -91 hab.
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-terracotta-600">-8,65%</span>
+                    <span class="text-sm text-slatebrand-700 font-medium">en una década</span>
+                </div>
+                <p class="mt-2 text-xs text-slatebrand-700">
+                    Desde 1.052 hab. (2015) · Estabilización en 2025
+                </p>
+            </div>
+
+            <!-- KPI 3: Densidad y Superficie -->
+            <div class="bg-ivory-50 border border-ivory-300 rounded-2xl p-5 shadow-sm transition hover:shadow-md">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slatebrand-700">Densidad de Población</span>
+                    <span class="text-xs font-medium text-slatebrand-700 bg-ivory-200 px-2 py-0.5 rounded-full">
+                        81,33 km²
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-slatebrand-900">11,82</span>
+                    <span class="text-sm text-slatebrand-700 font-medium">hab./km²</span>
+                </div>
+                <p class="mt-2 text-xs text-slatebrand-700">
+                    Término municipal extenso con baja densidad rural
+                </p>
+            </div>
+
+            <!-- KPI 4: Distribución Territorial -->
+            <div class="bg-ivory-50 border border-ivory-300 rounded-2xl p-5 shadow-sm transition hover:shadow-md">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slatebrand-700">Núcleo / Diseminado</span>
+                    <span class="text-xs font-medium text-slatebrand-700 bg-ivory-200 px-2 py-0.5 rounded-full">
+                        Nomenclátor 2025
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-2">
+                    <span class="text-3xl font-bold text-slatebrand-900">926</span>
+                    <span class="text-lg font-semibold text-slatebrand-700">/ 35</span>
+                    <span class="text-xs text-slatebrand-700 font-medium">hab.</span>
+                </div>
+                <p class="mt-2 text-xs text-slatebrand-700">
+                    96,36% en casco urbano · 3,64% en masías
+                </p>
+            </div>
+        </section>
+
+        <!-- Panel Interactivo Principal (Controles + Gráfico) -->
+        <section class="bg-ivory-50 border border-ivory-300 rounded-2xl p-5 sm:p-8 shadow-sm mb-8">
+            
+            <!-- Barra de Controles Superiores -->
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-ivory-200">
+                
+                <!-- Selector de Escala Temporal -->
+                <div class="flex flex-wrap items-center gap-2 bg-ivory-200 p-1.5 rounded-xl w-fit">
+                    <button id="btnScaleRecent" onclick="setTimeScale('recent')" 
+                        class="px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-slatebrand-800 text-white shadow-sm">
+                        Serie detallada (2015–2025)
+                    </button>
+                    <button id="btnScaleHistorical" onclick="setTimeScale('historical')" 
+                        class="px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slatebrand-800 hover:bg-ivory-300/60">
+                        Perspectiva histórica (1920–2025)
+                    </button>
+                </div>
+
+                <!-- Controles Secundarios (Sub-vista y Línea de Referencia) -->
+                <div id="recentControls" class="flex flex-wrap items-center gap-3">
+                    <!-- Sub-filtro Total vs Sexo -->
+                    <div class="inline-flex rounded-xl border border-ivory-300 bg-ivory-100 p-1">
+                        <button id="btnModeTotal" onclick="setRecentMode('total')"
+                            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slatebrand-900 shadow-sm">
+                            Población Total
+                        </button>
+                        <button id="btnModeGender" onclick="setRecentMode('gender')"
+                            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slatebrand-700 hover:text-slatebrand-900">
+                            Desglose por Sexo
+                        </button>
+                    </div>
+
+                    <!-- Toggle Línea de Referencia 1.000 hab. -->
+                    <label id="refLineWrapper" class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-ivory-100 border border-ivory-300 px-3.5 py-2 rounded-xl hover:bg-ivory-200/70 transition">
+                        <input type="checkbox" id="toggleRef1000" checked onchange="toggleReferenceLine()" class="sr-only peer">
+                        <div class="w-9 h-5 bg-ivory-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-terracotta-600"></div>
+                        <span class="text-xs sm:text-sm font-medium text-slatebrand-800">Umbral 1.000 hab.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Título Dinámico del Gráfico y Banner de Selección -->
+            <div class="mt-6 mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 id="chartTitle" class="text-lg sm:text-xl font-bold text-slatebrand-900">
+                        Evolución de la población total (2015 – 2025)
+                    </h2>
+                    <p id="chartSubtitle" class="text-xs sm:text-sm text-slatebrand-700">
+                        Pasa el cursor o toca cualquier punto para ver el detalle anual y las notas demográficas.
+                    </p>
+                </div>
+                <div id="activeHighlightBadge" class="hidden items-center gap-2 bg-terracotta-500/10 border border-terracotta-500/30 text-terracotta-700 px-3 py-1.5 rounded-xl text-xs font-semibold">
+                    <span id="activeHighlightText">Año seleccionado: 2025</span>
+                    <button onclick="clearHighlight()" class="ml-1 text-terracotta-700 hover:text-terracotta-900 font-bold" title="Quitar resaltado">✕</button>
+                </div>
+            </div>
+
+            <!-- Contenedor Responsivo del Canvas -->
+            <div class="relative w-full h-[320px] sm:h-[390px] mt-2">
+                <canvas id="populationChart"></canvas>
+            </div>
+
+            <!-- Nota Contextual Dinámica del Punto Seleccionado o Hito -->
+            <div id="contextNoteBox" class="mt-6 bg-ivory-100 border-l-4 border-slatebrand-800 rounded-r-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slatebrand-800 block mb-0.5" id="noteBoxTitle">
+                        Clave demográfica · 2025
+                    </span>
+                    <p class="text-sm text-slatebrand-700" id="noteBoxDesc">
+                        En 2025 Calaceite registra 961 habitantes (+1 respecto a 2024), frenando la caída de ejercicios anteriores gracias al saldo migratorio positivo.
+                    </p>
+                </div>
+                <span class="text-xs font-medium text-slatebrand-700 shrink-0 bg-ivory-200 px-3 py-1.5 rounded-lg">
+                    Haz clic en una fila de la tabla para fijar un año
+                </span>
+            </div>
+        </section>
+
+        <!-- Tabla de Datos Sincronizada -->
+        <section class="bg-ivory-50 border border-ivory-300 rounded-2xl overflow-hidden shadow-sm">
+            <div class="p-5 sm:p-6 border-b border-ivory-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h3 class="text-lg font-bold text-slatebrand-900" id="tableTitle">
+                        Tabla de datos sincronizada · Serie 2015–2025
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slatebrand-700">
+                        Haz clic en cualquier fila para resaltar el registro correspondiente directamente en el gráfico.
+                    </p>
+                </div>
+                <button onclick="clearHighlight()" class="text-xs font-semibold text-slatebrand-800 hover:text-terracotta-600 underline underline-offset-4 self-start sm:self-auto">
+                    Restablecer selección
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr id="tableHeadRow" class="bg-ivory-200/70 text-slatebrand-800 text-xs uppercase tracking-wider border-b border-ivory-300">
+                            <!-- Generado dinámicamente por JS -->
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y divide-ivory-200 text-sm">
+                        <!-- Generado dinámicamente por JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Pie de página -->
+        <footer class="mt-8 text-center text-xs text-slatebrand-700 flex flex-col sm:flex-row items-center justify-between gap-2 px-2">
+            <span>Fuente: Instituto Nacional de Estadística (INE) · Padrón Continuo y Censos Históricos de Calaceite.</span>
+            <span>Superficie: 81,33 km² · Núcleo urbano (926) y diseminado (35).</span>
+        </footer>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. CONJUNTO DE DATOS OFICIALES (INE)
+        // ==========================================
+        const recentData = [
+            {
+                year: '2015',
+                total: 1052,
+                men: 535,
+                women: 517,
+                diffAbs: null,
+                diffPct: null,
+                note: 'Inicio de la serie reciente con 1.052 habitantes; mayoría masculina (+18 hombres).'
+            },
+            {
+                year: '2018',
+                total: 1011,
+                men: 503,
+                women: 508,
+                diffAbs: -41,
+                diffPct: -3.90,
+                note: 'Descenso acumulado de 41 vecinos respecto a 2015; la población femenina supera ligeramente a la masculina.'
+            },
+            {
+                year: '2019',
+                total: 994,
+                men: 488,
+                women: 506,
+                diffAbs: -17,
+                diffPct: -1.68,
+                note: 'Hito demográfico: Calaceite pierde por primera vez la barrera psicológica de los 1.000 habitantes.'
+            },
+            {
+                year: '2020',
+                total: 978,
+                men: 483,
+                women: 495,
+                diffAbs: -16,
+                diffPct: -1.61,
+                note: 'Continúa el ajuste gradual situándose en 978 residentes empadronados.'
+            },
+            {
+                year: '2021',
+                total: 982,
+                men: 482,
+                women: 500,
+                diffAbs: +4,
+                diffPct: +0.41,
+                note: 'Ligero repunte (+4 habitantes) impulsado por llegadas residenciales tras la pandemia.'
+            },
+            {
+                year: '2022',
+                total: 993,
+                men: 490,
+                women: 503,
+                diffAbs: +11,
+                diffPct: +1.12,
+                note: 'Máximo de la década de los años veinte (993 hab.), rozando de nuevo el umbral de los 1.000 vecinos.'
+            },
+            {
+                year: '2023',
+                total: 979,
+                men: 485,
+                women: 494,
+                diffAbs: -14,
+                diffPct: -1.41,
+                note: 'Retroceso de 14 habitantes respecto al pico relativo de 2022.'
+            },
+            {
+                year: '2024',
+                total: 960,
+                men: 477,
+                women: 483,
+                diffAbs: -19,
+                diffPct: -1.94,
+                note: 'Mínimo de la serie reciente con 960 habitantes censados.'
+            },
+            {
+                year: '2025',
+                total: 961,
+                men: 483,
+                women: 478,
+                diffAbs: +1,
+                diffPct: +0.10,
+                note: 'Ligera estabilización (+1 hab. respecto a 2024). Reparto paritario: 483 hombres (50,26%) y 478 mujeres (49,74%).'
+            }
+        ];
+
+        const historicalData = [
+            {
+                year: '1920',
+                total: 3027,
+                diffAbs: null,
+                diffPct: null,
+                note: 'Techo demográfico histórico de Calaceite: 3.027 habitantes, más del triple de la población actual.'
+            },
+            {
+                year: '1950',
+                total: 2050,
+                diffAbs: -977,
+                diffPct: -32.28,
+                note: 'Mitad del siglo XX: el municipio aún se mantiene por encima de los 2.000 vecinos (~2.050 hab.).'
+            },
+            {
+                year: '1990',
+                total: 1321,
+                diffAbs: -729,
+                diffPct: -35.56,
+                note: 'Tras el éxodo rural de las décadas anteriores, el padrón se sitúa en 1.321 habitantes.'
+            },
+            {
+                year: '2015',
+                total: 1052,
+                diffAbs: -269,
+                diffPct: -20.36,
+                note: 'Descenso moderado en 25 años gracias al peso agroalimentario (aceite y vino) y el turismo cultural.'
+            },
+            {
+                year: '2025',
+                total: 961,
+                diffAbs: -91,
+                diffPct: -8.65,
+                note: 'Situación actual (Padrón INE 2025): 961 habitantes con signos de estabilización demográfica.'
+            }
+        ];
+
+        // ==========================================
+        // 2. ESTADO DE LA APLICACIÓN
+        // ==========================================
+        let state = {
+            scale: 'recent',       // 'recent' | 'historical'
+            recentMode: 'total',   // 'total' | 'gender'
+            showRef1000: true,     // boolean
+            highlightedIndex: null // índice de fila/punto seleccionado
+        };
+
+        let chartInstance = null;
+
+        // ==========================================
+        // 3. PLUGIN PERSONALIZADO: LÍNEA UMBRAL 1.000
+        // ==========================================
+        const thresholdLinePlugin = {
+            id: 'thresholdLine1000',
+            afterDatasetsDraw(chart) {
+                if (state.scale !== 'recent' || !state.showRef1000) return;
+
+                const { ctx, chartArea: { left, right }, scales: { y } } = chart;
+                const yPos = y.getPixelForValue(1000);
+
+                // Verificar que esté dentro del área visible
+                if (yPos < chart.chartArea.top || yPos > chart.chartArea.bottom) return;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.setLineDash([6, 6]);
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#C4552D'; // Terracota
+                ctx.moveTo(left, yPos);
+                ctx.lineTo(right, yPos);
+                ctx.stroke();
+
+                // Etiqueta sobre la línea
+                ctx.fillStyle = '#FDFCFA';
+                const labelText = 'Umbral 1.000 hab.';
+                ctx.font = '600 11px Inter, sans-serif';
+                const textWidth = ctx.measureText(labelText).width;
+                const paddingX = 8;
+                const boxWidth = textWidth + paddingX * 2;
+                const boxHeight = 20;
+
+                ctx.fillStyle = '#C4552D';
+                ctx.beginPath();
+                ctx.roundRect(right - boxWidth - 8, yPos - boxHeight - 4, boxWidth, boxHeight, 6);
+                ctx.fill();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(labelText, right - (boxWidth / 2) - 8, yPos - (boxHeight / 2) - 4);
+                ctx.restore();
+            }
+        };
+
+        // ==========================================
+        // 4. INICIALIZACIÓN Y ACTUALIZACIÓN DEL GRÁFICO
+        // ==========================================
+        function renderChart() {
+            const ctx = document.getElementById('populationChart').getContext('2d');
+            const isRecent = state.scale === 'recent';
+            const activeData = isRecent ? recentData : historicalData;
+            const labels = activeData.map(d => d.year);
+
+            // Configuración de datasets según escala y modo
+            let datasets = [];
+
+            if (isRecent && state.recentMode === 'gender') {
+                // Modo desglose por sexo (Hombres vs Mujeres)
+                datasets = [
+                    {
+                        label: 'Hombres',
+                        data: activeData.map(d => d.men),
+                        borderColor: '#243B53', // Azul pizarra oscuro
+                        backgroundColor: 'rgba(36, 59, 83, 0.12)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: false,
+                        pointBackgroundColor: activeData.map((_, idx) => idx === state.highlightedIndex ? '#D96B43' : '#243B53'),
+                        pointBorderColor: '#FDFCFA',
+                        pointBorderWidth: 2,
+                        pointRadius: activeData.map((_, idx) => idx === state.highlightedIndex ? 9 : 5),
+                        pointHoverRadius: 8
+                    },
+                    {
+                        label: 'Mujeres',
+                        data: activeData.map(d => d.women),
+                        borderColor: '#D96B43', // Terracota
+                        backgroundColor: 'rgba(217, 107, 67, 0.12)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: false,
+                        pointBackgroundColor: activeData.map((_, idx) => idx === state.highlightedIndex ? '#102A43' : '#D96B43'),
+                        pointBorderColor: '#FDFCFA',
+                        pointBorderWidth: 2,
+                        pointRadius: activeData.map((_, idx) => idx === state.highlightedIndex ? 9 : 5),
+                        pointHoverRadius: 8
+                    }
+                ];
+            } else {
+                // Modo Población Total (tanto en reciente como en histórica)
+                const primaryColor = isRecent ? '#243B53' : '#C4552D';
+                const gradient = ctx.createLinearGradient(0, 0, 0, 380);
+                if (isRecent) {
+                    gradient.addColorStop(0, 'rgba(36, 59, 83, 0.22)');
+                    gradient.addColorStop(1, 'rgba(36, 59, 83, 0.01)');
+                } else {
+                    gradient.addColorStop(0, 'rgba(196, 85, 45, 0.24)');
+                    gradient.addColorStop(1, 'rgba(196, 85, 45, 0.01)');
+                }
+
+                datasets = [
+                    {
+                        label: 'Población Total',
+                        data: activeData.map(d => d.total),
+                        borderColor: primaryColor,
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        tension: 0.32,
+                        fill: true,
+                        pointBackgroundColor: activeData.map((_, idx) => {
+                            if (idx === state.highlightedIndex) return '#D96B43';
+                            return isRecent ? '#243B53' : '#C4552D';
+                        }),
+                        pointBorderColor: '#FDFCFA',
+                        pointBorderWidth: 2.5,
+                        pointRadius: activeData.map((_, idx) => idx === state.highlightedIndex ? 10 : 5.5),
+                        pointHoverRadius: 8.5
+                    }
+                ];
+            }
+
+            // Rango dinámico del eje Y para óptima legibilidad
+            let yMin, yMax;
+            if (!isRecent) {
+                yMin = 500;
+                yMax = 3300;
+            } else if (state.recentMode === 'gender') {
+                yMin = 450;
+                yMax = 560;
+            } else {
+                yMin = 920;
+                yMax = 1080;
+            }
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: { labels, datasets },
+                plugins: [thresholdLinePlugin],
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    onClick: (event, elements) => {
+                        if (elements && elements.length > 0) {
+                            const index = elements[0].index;
+                            highlightRowAndPoint(index);
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: isRecent && state.recentMode === 'gender',
+                            position: 'top',
+                            align: 'end',
+                            labels: {
+                                usePointStyle: true,
+                                boxWidth: 8,
+                                font: { family: 'Inter', size: 12, weight: '600' },
+                                color: '#243B53'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#102A43',
+                            titleColor: '#FDFCFA',
+                            bodyColor: '#F7F4EE',
+                            borderColor: '#334E68',
+                            borderWidth: 1,
+                            padding: 14,
+                            cornerRadius: 12,
+                            titleFont: { family: 'Inter', size: 14, weight: '700' },
+                            bodyFont: { family: 'Inter', size: 12 },
+                            callbacks: {
+                                title: (items) => `Año ${items[0].label}`,
+                                label: (context) => {
+                                    const val = context.parsed.y.toLocaleString('es-ES');
+                                    return ` ${context.dataset.label}: ${val} hab.`;
+                                },
+                                afterBody: (items) => {
+                                    const idx = items[0].dataIndex;
+                                    const item = activeData[idx];
+                                    const lines = [];
+
+                                    if (item.diffAbs !== null) {
+                                        const sign = item.diffAbs > 0 ? '+' : '';
+                                        const pctSign = item.diffPct > 0 ? '+' : '';
+                                        const labelPeriod = isRecent && idx === 1 ? 'vs 2015' : 'variación';
+                                        lines.push(` 📊 Cambio (${labelPeriod}): ${sign}${item.diffAbs} hab. (${pctSign}${item.diffPct.toFixed(2).replace('.', ',')}%)`);
+                                    } else {
+                                        lines.push(' 📌 Año base de referencia en esta serie');
+                                    }
+
+                                    // Ajustar texto de nota en líneas cortas para el tooltip
+                                    const wrappedNote = wrapText(item.note, 46);
+                                    lines.push('');
+                                    wrappedNote.forEach(line => lines.push(` ${line}`));
+                                    return lines;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                font: { family: 'Inter', size: 12, weight: '600' },
+                                color: '#334E68'
+                            }
+                        },
+                        y: {
+                            min: yMin,
+                            max: yMax,
+                            grid: {
+                                color: '#EDE7DC',
+                                borderDash: [4, 4]
+                            },
+                            ticks: {
+                                font: { family: 'Inter', size: 12 },
+                                color: '#334E68',
+                                callback: (value) => value.toLocaleString('es-ES')
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Utilidad para dividir notas largas en el tooltip
+        function wrapText(text, maxChars) {
+            const words = text.split(' ');
+            const lines = [];
+            let current = '';
+            words.forEach(w => {
+                if ((current + w).length > maxChars) {
+                    lines.push(current.trim());
+                    current = w + ' ';
+                } else {
+                    current += w + ' ';
+                }
+            });
+            if (current.trim()) lines.push(current.trim());
+            return lines;
+        }
+
+        // ==========================================
+        // 5. RENDERIZADO DE LA TABLA SINCRONIZADA
+        // ==========================================
+        function renderTable() {
+            const isRecent = state.scale === 'recent';
+            const activeData = isRecent ? recentData : historicalData;
+            const thead = document.getElementById('tableHeadRow');
+            const tbody = document.getElementById('tableBody');
+            const tableTitle = document.getElementById('tableTitle');
+
+            tableTitle.textContent = isRecent
+                ? 'Tabla de datos sincronizada · Serie detallada 2015–2025'
+                : 'Tabla de datos sincronizada · Hitos históricos 1920–2025';
+
+            if (isRecent) {
+                thead.innerHTML = `
+                    <th class="py-3.5 px-4 font-semibold">Año</th>
+                    <th class="py-3.5 px-4 font-semibold text-right">Total Hab.</th>
+                    <th class="py-3.5 px-4 font-semibold text-right">Hombres</th>
+                    <th class="py-3.5 px-4 font-semibold text-right">Mujeres</th>
+                    <th class="py-3.5 px-4 font-semibold text-right">Variación</th>
+                    <th class="py-3.5 px-4 font-semibold hidden md:table-cell">Contexto demográfico</th>
+                `;
+            } else {
+                thead.innerHTML = `
+                    <th class="py-3.5 px-4 font-semibold">Año / Hito</th>
+                    <th class="py-3.5 px-4 font-semibold text-right">Población</th>
+                    <th class="py-3.5 px-4 font-semibold text-right">Variación etapa</th>
+                    <th class="py-3.5 px-4 font-semibold">Contexto histórico</th>
+                `;
+            }
+
+            tbody.innerHTML = activeData.map((row, idx) => {
+                const isHighlighted = idx === state.highlightedIndex;
+                const rowClass = isHighlighted
+                    ? 'bg-terracotta-500/15 font-medium ring-1 ring-inset ring-terracotta-500/40 cursor-pointer transition'
+                    : 'hover:bg-ivory-200/60 cursor-pointer transition';
+
+                let diffBadge = '<span class="text-slatebrand-700 text-xs">— Base —</span>';
+                if (row.diffAbs !== null) {
+                    const isPositive = row.diffAbs > 0;
+                    const badgeColor = isPositive
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-amber-100 text-amber-900';
+                    const sign = isPositive ? '+' : '';
+                    diffBadge = `
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold ${badgeColor}">
+                            ${sign}${row.diffAbs} (${sign}${row.diffPct.toFixed(2).replace('.', ',')}%)
+                        </span>
+                    `;
+                }
+
+                if (isRecent) {
+                    return `
+                        <tr onclick="highlightRowAndPoint(${idx})" class="${rowClass}">
+                            <td class="py-3.5 px-4 font-bold text-slatebrand-900 flex items-center gap-2">
+                                ${isHighlighted ? '<span class="w-2 h-2 rounded-full bg-terracotta-600"></span>' : ''}
+                                ${row.year}
+                            </td>
+                            <td class="py-3.5 px-4 text-right font-bold text-slatebrand-900">${row.total.toLocaleString('es-ES')}</td>
+                            <td class="py-3.5 px-4 text-right text-slatebrand-700">${row.men.toLocaleString('es-ES')}</td>
+                            <td class="py-3.5 px-4 text-right text-slatebrand-700">${row.women.toLocaleString('es-ES')}</td>
+                            <td class="py-3.5 px-4 text-right">${diffBadge}</td>
+                            <td class="py-3.5 px-4 text-xs text-slatebrand-700 hidden md:table-cell max-w-md">${row.note}</td>
+                        </tr>
+                    `;
+                } else {
+                    return `
+                        <tr onclick="highlightRowAndPoint(${idx})" class="${rowClass}">
+                            <td class="py-3.5 px-4 font-bold text-slatebrand-900 flex items-center gap-2">
+                                ${isHighlighted ? '<span class="w-2 h-2 rounded-full bg-terracotta-600"></span>' : ''}
+                                ${row.year}
+                            </td>
+                            <td class="py-3.5 px-4 text-right font-bold text-slatebrand-900">${row.total.toLocaleString('es-ES')}</td>
+                            <td class="py-3.5 px-4 text-right">${diffBadge}</td>
+                            <td class="py-3.5 px-4 text-xs sm:text-sm text-slatebrand-700">${row.note}</td>
+                        </tr>
+                    `;
+                }
+            }).join('');
+        }
+
+        // ==========================================
+        // 6. INTERACCIONES Y SINCRONIZACIÓN
+        // ==========================================
+        function setTimeScale(scale) {
+            state.scale = scale;
+            state.highlightedIndex = null;
+
+            const btnRecent = document.getElementById('btnScaleRecent');
+            const btnHist = document.getElementById('btnScaleHistorical');
+            const recentControls = document.getElementById('recentControls');
+            const chartTitle = document.getElementById('chartTitle');
+
+            if (scale === 'recent') {
+                btnRecent.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-slatebrand-800 text-white shadow-sm';
+                btnHist.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slatebrand-800 hover:bg-ivory-300/60';
+                recentControls.classList.remove('hidden');
+                recentControls.classList.add('flex');
+                chartTitle.textContent = state.recentMode === 'total'
+                    ? 'Evolución de la población total (2015 – 2025)'
+                    : 'Evolución comparada por sexo: Hombres vs. Mujeres (2015 – 2025)';
+                updateContextBox(recentData[recentData.length - 1]);
+            } else {
+                btnHist.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-terracotta-600 text-white shadow-sm';
+                btnRecent.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slatebrand-800 hover:bg-ivory-300/60';
+                recentControls.classList.add('hidden');
+                recentControls.classList.remove('flex');
+                chartTitle.textContent = 'Perspectiva histórica secular (1920 – 2025)';
+                updateContextBox(historicalData[0]);
+            }
+
+            updateHighlightBadge();
+            renderChart();
+            renderTable();
+        }
+
+        function setRecentMode(mode) {
+            state.recentMode = mode;
+            const btnTotal = document.getElementById('btnModeTotal');
+            const btnGender = document.getElementById('btnModeGender');
+            const refLineWrapper = document.getElementById('refLineWrapper');
+            const chartTitle = document.getElementById('chartTitle');
+
+            if (mode === 'total') {
+                btnTotal.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slatebrand-900 shadow-sm';
+                btnGender.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slatebrand-700 hover:text-slatebrand-900';
+                refLineWrapper.classList.remove('opacity-40', 'pointer-events-none');
+                chartTitle.textContent = 'Evolución de la población total (2015 – 2025)';
+            } else {
+                btnGender.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slatebrand-900 shadow-sm';
+                btnTotal.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slatebrand-700 hover:text-slatebrand-900';
+                // Ocultar visualmente el toggle de 1.000 porque la escala por sexo ronda 470-540
+                refLineWrapper.classList.add('opacity-40', 'pointer-events-none');
+                chartTitle.textContent = 'Evolución comparada por sexo: Hombres vs. Mujeres (2015 – 2025)';
+            }
+
+            renderChart();
+        }
+
+        function toggleReferenceLine() {
+            state.showRef1000 = document.getElementById('toggleRef1000').checked;
+            renderChart();
+        }
+
+        function highlightRowAndPoint(index) {
+            state.highlightedIndex = index;
+            const activeData = state.scale === 'recent' ? recentData : historicalData;
+            const selectedItem = activeData[index];
+
+            updateContextBox(selectedItem);
+            updateHighlightBadge(selectedItem.year);
+            renderChart();
+            renderTable();
+
+            // Activar el tooltip de Chart.js programáticamente sobre el punto seleccionado
+            if (chartInstance) {
+                const activeElements = chartInstance.data.datasets.map((_, datasetIndex) => ({
+                    datasetIndex,
+                    index
+                }));
+                chartInstance.setActiveElements(activeElements);
+                chartInstance.tooltip.setActiveElements(activeElements, { x: 0, y: 0 });
+                chartInstance.update();
+            }
+        }
+
+        function clearHighlight() {
+            state.highlightedIndex = null;
+            const activeData = state.scale === 'recent' ? recentData : historicalData;
+            updateContextBox(activeData[activeData.length - 1]);
+            updateHighlightBadge();
+            renderChart();
+            renderTable();
+        }
+
+        function updateContextBox(item) {
+            document.getElementById('noteBoxTitle').textContent = `Clave demográfica · Año ${item.year} (${item.total.toLocaleString('es-ES')} hab.)`;
+            document.getElementById('noteBoxDesc').textContent = item.note;
+        }
+
+        function updateHighlightBadge(year = null) {
+            const badge = document.getElementById('activeHighlightBadge');
+            const text = document.getElementById('activeHighlightText');
+            if (year) {
+                text.textContent = `Punto fijado: ${year}`;
+                badge.classList.remove('hidden');
+                badge.classList.add('inline-flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('inline-flex');
+            }
+        }
+
+        // Inicializar al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            renderChart();
+            renderTable();
+        });
+    </script>
+</body>
+</html>
